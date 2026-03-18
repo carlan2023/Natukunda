@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Natukunda Percy — Food Safety Consultant</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #faf7f2;
+    --warm-white: #fff9f2;
+    --ink: #1a1410;
+    --bark: #3d2b1f;
+    --moss: #3a5a40;
+    --sage: #6a8c5a;
+    --sage-light: #c8d8c0;
+    --gold: #b07d3a;
+    --gold-light: #e8d5b0;
+    --terracotta: #c0624a;
+    --muted: #7a6a5a;
+    --border: #d8cfc4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--bark);
+    letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--moss); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--moss);
+    margin-bottom: 1.6rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--moss);
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.05;
+    color: var(--bark);
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--moss);
+  }
+  .hero-bio {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.4rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    background: var(--moss);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--bark); transform: translateY(-2px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    border: 1.5px solid var(--bark);
+    color: var(--bark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { background: var(--bark); color: #fff; transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    background: var(--moss);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 40px,
+      rgba(255,255,255,0.03) 40px, rgba(255,255,255,0.03) 80px
+    );
+  }
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.15);
+  }
+  .stat-box {
+    background: rgba(0,0,0,0.18);
+    padding: 2.4rem 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3.2rem;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 6rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.2rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--bark);
+    line-height: 1.1;
+  }
+  .section-line {
+    flex: 1; height: 1px;
+    background: var(--border);
+    margin-left: 0.8rem;
+    align-self: center;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--warm-white); }
+  .about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p {
+    font-size: 1.08rem; line-height: 1.85;
+    color: #4a3c30; margin-bottom: 1.2rem;
+  }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .tag {
+    padding: 0.4rem 1rem;
+    background: var(--sage-light);
+    color: var(--moss);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    border-radius: 2px;
+  }
+  .contact-card {
+    background: var(--bark);
+    padding: 2rem 1.8rem;
+    border-radius: 2px;
+  }
+  .contact-card h3 {
+    font-family: 'DM Serif Display', serif;
+    color: var(--gold-light);
+    font-size: 1.2rem;
+    margin-bottom: 1.4rem;
+  }
+  .contact-item {
+    display: flex; flex-direction: column;
+    margin-bottom: 1.1rem;
+  }
+  .contact-item span:first-child {
+    font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); margin-bottom: 0.2rem;
+  }
+  .contact-item a, .contact-item span:last-child {
+    color: #fff; text-decoration: none;
+    font-size: 0.9rem; font-weight: 400;
+    transition: color 0.2s;
+  }
+  .contact-item a:hover { color: var(--gold-light); }
+
+  /* ── EXPERIENCE ── */
+  .experience { background: var(--cream); }
+  .timeline { position: relative; padding-left: 2.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 8px;
+    width: 1px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 3.5rem;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+  .timeline-dot {
+    position: absolute; left: -2.5rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--moss);
+    border: 2px solid var(--cream);
+    top: 6px;
+    box-shadow: 0 0 0 3px rgba(58,90,64,0.2);
+  }
+  .job-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.3rem; flex-wrap: wrap; gap: 0.5rem; }
+  .job-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--bark);
+  }
+  .job-period {
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); white-space: nowrap;
+    padding: 0.25rem 0.8rem;
+    border: 1px solid var(--gold-light);
+    border-radius: 2px;
+  }
+  .job-company {
+    font-size: 0.9rem; font-weight: 600;
+    color: var(--moss); margin-bottom: 0.9rem;
+  }
+  .job-bullets {
+    list-style: none; padding: 0;
+  }
+  .job-bullets li {
+    font-size: 0.9rem; line-height: 1.65;
+    color: var(--muted); padding: 0.3rem 0;
+    padding-left: 1.2rem; position: relative;
+  }
+  .job-bullets li::before {
+    content: '—'; position: absolute; left: 0;
+    color: var(--sage); font-size: 0.8rem;
+  }
+
+  /* ── EDUCATION ── */
+  .education { background: var(--bark); }
+  .education .section-title { color: var(--gold-light); }
+  .education .section-num { color: var(--gold); }
+  .education .section-line { background: rgba(255,255,255,0.1); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5px; background: rgba(255,255,255,0.08); }
+  .edu-card {
+    background: rgba(0,0,0,0.25);
+    padding: 2rem 1.8rem;
+    transition: background 0.2s;
+  }
+  .edu-card:hover { background: rgba(0,0,0,0.38); }
+  .edu-period {
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.6rem;
+  }
+  .edu-institution {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: #fff;
+    margin-bottom: 0.5rem; line-height: 1.2;
+  }
+  .edu-qualification {
+    font-size: 0.82rem; line-height: 1.55;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ── SKILLS ── */
+  .skills { background: var(--warm-white); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .skill-group h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem; color: var(--bark);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(216,207,196,0.4);
+    font-size: 0.9rem; color: var(--muted);
+  }
+  .skill-bar-wrap {
+    width: 100px; height: 3px;
+    background: var(--border); border-radius: 2px; overflow: hidden;
+  }
+  .skill-bar {
+    height: 100%; border-radius: 2px;
+    background: var(--moss);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.6s ease;
+  }
+  .skill-bar.animated { transform: scaleX(1); }
+  .lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+  .lang-card {
+    background: var(--sage-light);
+    padding: 1.2rem 1rem; text-align: center;
+    border-radius: 2px;
+  }
+  .lang-name { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--bark); }
+  .lang-level { font-size: 0.75rem; color: var(--moss); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.3rem; }
+
+  /* ── REFERENCES ── */
+  .references { background: var(--cream); }
+  .ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .ref-card {
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative; overflow: hidden;
+    border-radius: 2px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .ref-card:hover { border-color: var(--moss); transform: translateY(-3px); }
+  .ref-card::before {
+    content: '"';
+    position: absolute; top: -0.5rem; left: 1.2rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 6rem; color: var(--sage-light);
+    line-height: 1; pointer-events: none;
+  }
+  .ref-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem; color: var(--bark);
+    margin-bottom: 0.3rem; position: relative;
+  }
+  .ref-role { font-size: 0.82rem; color: var(--moss); font-weight: 500; margin-bottom: 0.8rem; line-height: 1.4; }
+  .ref-contact { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 2.5rem 6rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 0.82rem; color: rgba(255,255,255,0.35); }
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: rgba(255,255,255,0.6);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-eyebrow  { animation-delay: 0.1s; }
+  .hero h1       { animation-delay: 0.25s; }
+  .hero-bio      { animation-delay: 0.4s; }
+  .hero-ctas     { animation-delay: 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 5rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    section { padding: 4rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .ref-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Natukunda Percy</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Food Safety Consultant</div>
+    <h1>Natukunda<br/><em>Percy</em></h1>
+    <p class="hero-bio">
+      Empowering Uganda's food enterprises with world-class safety systems — HACCP, ISO 22000, FSSC 22000 and beyond. 
+      Passionate about turning compliance into competitive advantage for SMEs.
+    </p>
+    <div class="hero-ctas">
+      <a href="mailto:natupercy17@gmail.com" class="btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Industries Served</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Standards Mastered</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">SME</div>
+        <div class="stat-label">Specialist Focus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I am a highly motivated and dedicated food safety consultant with a strong academic background in food science 
+        and extensive hands-on experience supporting startups and SMEs across Uganda's food industry.
+      </p>
+      <p>
+        I specialize in developing and implementing comprehensive food safety and quality management systems — including 
+        HACCP, GMPs, ISO 22000, ISO 9001, ISO 14001, and ISO 45001. My passion lies in empowering small and medium 
+        food enterprises to achieve compliance, improve product quality, and expand market access.
+      </p>
+      <p>
+        With experience spanning IQS Certification Uganda, Broadfield Enterprises, Tian Ran Biotech, Mac Dough Foods, 
+        and Nile Breweries, I bring practical, tailored consultancy that delivers real results.
+      </p>
+      <div class="tag-cloud">
+        <span class="tag">HACCP</span>
+        <span class="tag">ISO 22000</span>
+        <span class="tag">FSSC 22000</span>
+        <span class="tag">ISO 9001</span>
+        <span class="tag">ISO 14001</span>
+        <span class="tag">ISO 45001</span>
+        <span class="tag">GMP</span>
+        <span class="tag">Internal Auditing</span>
+        <span class="tag">EU Organic</span>
+        <span class="tag">Halal Certification</span>
+        <span class="tag">UNBS Compliance</span>
+        <span class="tag">Training Design</span>
+      </div>
+    </div>
+    <div id="contact">
+      <div class="contact-card">
+        <h3>Contact Details</h3>
+        <div class="contact-item">
+          <span>Email</span>
+          <a href="mailto:natupercy17@gmail.com">natupercy17@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>Phone</span>
+          <a href="tel:+256765972924">+256 765 972 924</a>
+        </div>
+        <div class="contact-item">
+          <span>Nationality</span>
+          <span>Ugandan</span>
+        </div>
+        <div class="contact-item">
+          <span>Location</span>
+          <span>Uganda</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="job-header">
+        <div class="job-title">Food Safety Consultant</div>
+        <span class="job-period">Jan 2025 – Present</span>
+      </div>
+      <div class="job-company">IQS Certification Uganda (Part-time)</div>
+      <ul class="job-bullets">
+        <li>Provide tailored food safety consultancy services to SMEs in the food and beverage sector.</li>
+        <li>Evaluate existing quality and food safety systems to identify weaknesses, risks, and improvement opportunities against certification requirements.</li>
+        <li>Draft comprehensive documentation: quality manuals, food safety plans, SOPs, traceability procedures, policies, and forms.</li>
+        <li>Design and deliver customised training programs on GAP, GHP, HACCP, internal auditing, allergen management, and export compliance.</li>
+        <li>Lead internal audits, mock certification audits, and mock recall exercises to assess readiness for third-party inspections.</li>
+        <li>Establish corrective action plans and ensure compliance with FSSC 22000, EU Organic, and ISO standards.</li>
+        <li>Advise on ISO 14001 and ISO 45001 for sustainable and safe operations including pest control and environmental monitoring.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="job-header">
+        <div class="job-title">ICS & Quality Manager</div>
+        <span class="job-period">Sept 2023 – Dec 2024</span>
+      </div>
+      <div class="job-company">Broadfield Enterprises (U) Limited</div>
+      <ul class="job-bullets">
+        <li>Developed and monitored the Internal Control System (ICS) to ensure compliance with organic certification requirements.</li>
+        <li>Acquired FSSC 22000 and organic certification from Control Union, ensuring full regulatory compliance.</li>
+        <li>Led the ICS team through external audits by certification bodies, coordinating with Control Union auditors.</li>
+        <li>Trained farmers, field officers, and internal inspectors on GAP, GMP, and GHP practices.</li>
+        <li>Implemented HACCP, GMP, GHP, PRP, FSSC 22000, and ISO 22000 systems effectively.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="job-header">
+        <div class="job-title">Quality Assurance Manager</div>
+        <span class="job-period">Oct 2022 – Sept 2023</span>
+      </div>
+      <div class="job-company">Tianran Biotech (U) Ltd</div>
+      <ul class="job-bullets">
+        <li>Established and led comprehensive food safety and quality management systems ensuring full compliance with national and international standards.</li>
+        <li>Managed audit processes for recertification of ISO 22000, FSSC 22000 V.6, Halal, HACCP, and GMP standards.</li>
+        <li>Conducted monthly internal audits including food fraud, food defense, and allergen audits.</li>
+        <li>Managed supplier evaluation and audits ensuring consistent quality and safety of raw materials.</li>
+        <li>Collaborated with UNBS for calibration of laboratory and production equipment.</li>
+        <li>Developed sampling plans and quality control procedures; issued NCRs for non-conforming products.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="job-header">
+        <div class="job-title">Quality Controller</div>
+        <span class="job-period">Jan 2022 – June 2022</span>
+      </div>
+      <div class="job-company">Mac Dough Foods Ltd</div>
+      <ul class="job-bullets">
+        <li>Conducted inspections and testing of raw materials and finished products for compliance with GMPs and HACCP.</li>
+        <li>Prepared for and successfully passed the UNBS Q-mark audit for mango juice production.</li>
+        <li>Trained casual workers on GMP and GHP practices; documented daily quality control reports.</li>
+        <li>Conducted sensory evaluations and balanced stock levels to facilitate production planning.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-period">2024 – Present</div>
+      <div class="edu-institution">Makerere University</div>
+      <div class="edu-qualification">MSc. Food Safety and Quality Management Systems (MSFQ)</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2017 – 2022</div>
+      <div class="edu-institution">Kyambogo University</div>
+      <div class="edu-qualification">BSc. Food Processing Technology</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2015 – 2016</div>
+      <div class="edu-institution">Mengo Secondary School</div>
+      <div class="edu-qualification">Uganda Advanced Certificate of Education (U.A.C.E)</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2012 – 2014</div>
+      <div class="edu-institution">Namungoona Parents' Secondary School</div>
+      <div class="edu-qualification">Uganda Certificate of Education (U.C.E)</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-period">2006 – 2010</div>
+      <div class="edu-institution">Real Standards Primary School</div>
+      <div class="edu-qualification">Primary Leaving Examinations (P.L.E)</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Skills & Languages</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Core Competencies</h3>
+      <div class="skill-item">Standardization & Compliance <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.95"></div></div></div>
+      <div class="skill-item">Food Safety Management Systems <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.95"></div></div></div>
+      <div class="skill-item">Auditing & Reporting <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.92"></div></div></div>
+      <div class="skill-item">Hazard Identification & Risk Assessment <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.9"></div></div></div>
+      <div class="skill-item">Training Design & Delivery <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.88"></div></div></div>
+      <div class="skill-item">Stakeholder Engagement <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.85"></div></div></div>
+      <div class="skill-item">Problem Solving & Analytics <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.87"></div></div></div>
+      <div class="skill-item">Computer Literacy (MS Office) <div class="skill-bar-wrap"><div class="skill-bar" data-width="0.8"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="lang-grid">
+        <div class="lang-card">
+          <div class="lang-name">English</div>
+          <div class="lang-level">Fluent / Excellent</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Luganda</div>
+          <div class="lang-level">Very Good</div>
+        </div>
+        <div class="lang-card">
+          <div class="lang-name">Lunyankole</div>
+          <div class="lang-level">Good / Fair</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="references" id="references">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">References</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="ref-grid">
+    <div class="ref-card">
+      <div class="ref-name">Mrs. Mallemo Rita Cheryl</div>
+      <div class="ref-role">Food Safety Expert<br/>Tian Ran Biotech (U) Limited</div>
+      <div class="ref-contact">+256 703 719 585</div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-name">Prof. Byarugaba George William Bazirake</div>
+      <div class="ref-role">Senior Lecturer, Food Science Department<br/>Kyambogo University</div>
+      <div class="ref-contact">+256 700 393 107</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Natukunda Percy</div>
+  <p>Food Safety Consultant · Uganda</p>
+  <p><a href="mailto:natupercy17@gmail.com" style="color:rgba(255,255,255,0.45);text-decoration:none;">natupercy17@gmail.com</a></p>
+</footer>
+
+<script>
+  // Intersection observer for timeline animations
+  const items = document.querySelectorAll('.timeline-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(el => obs.observe(el));
+
+  // Skill bar animations
+  const bars = document.querySelectorAll('.skill-bar');
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const bar = e.target;
+        bar.style.width = (parseFloat(bar.dataset.width) * 100) + '%';
+        bar.classList.add('animated');
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barObs.observe(b));
+</script>
+</body>
+</html>
